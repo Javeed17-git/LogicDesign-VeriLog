@@ -1,0 +1,82 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_0000012576895960 .scope module, "tb" "tb" 2 2;
+ .timescale -9 -12;
+v0000012576893b60_0 .var "d0", 0 0;
+v0000012576893c00_0 .var "d1", 0 0;
+v0000012576893ca0_0 .var "d2", 0 0;
+v0000012576893d40_0 .var "d3", 0 0;
+v0000012576893de0_0 .net "y0", 0 0, L_0000012576885970;  1 drivers
+v0000012576893e80_0 .net "y1", 0 0, L_00000125767d68d0;  1 drivers
+S_0000012576895af0 .scope module, "dut" "encoder4x2" 2 6, 3 1 0, S_0000012576895960;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "d0";
+    .port_info 1 /INPUT 1 "d1";
+    .port_info 2 /INPUT 1 "d2";
+    .port_info 3 /INPUT 1 "d3";
+    .port_info 4 /OUTPUT 1 "y1";
+    .port_info 5 /OUTPUT 1 "y0";
+L_0000012576885970 .functor OR 1, v0000012576893c00_0, v0000012576893d40_0, C4<0>, C4<0>;
+L_00000125767d68d0 .functor OR 1, v0000012576893ca0_0, v0000012576893d40_0, C4<0>, C4<0>;
+v00000125767d6690_0 .net "d0", 0 0, v0000012576893b60_0;  1 drivers
+v00000125767d6410_0 .net "d1", 0 0, v0000012576893c00_0;  1 drivers
+v00000125768858d0_0 .net "d2", 0 0, v0000012576893ca0_0;  1 drivers
+v0000012576895c80_0 .net "d3", 0 0, v0000012576893d40_0;  1 drivers
+v0000012576895d20_0 .net "y0", 0 0, L_0000012576885970;  alias, 1 drivers
+v0000012576893ac0_0 .net "y1", 0 0, L_00000125767d68d0;  alias, 1 drivers
+    .scope S_0000012576895960;
+T_0 ;
+    %vpi_call 2 9 "$dumpfile", "dump.vcd" {0 0 0};
+    %vpi_call 2 10 "$dumpvars", 32'sb00000000000000000000000000000000, S_0000012576895960 {0 0 0};
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000012576893b60_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000012576893c00_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000012576893ca0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000012576893d40_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000012576893b60_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000012576893c00_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000012576893ca0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000012576893d40_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000012576893b60_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000012576893c00_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000012576893ca0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000012576893d40_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000012576893b60_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000012576893c00_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000012576893ca0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000012576893d40_0, 0, 1;
+    %delay 10000, 0;
+    %vpi_call 2 17 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "testbench.v";
+    "design.v";
